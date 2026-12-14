@@ -16,7 +16,7 @@ public abstract class TestJars extends BuildRepoTests {
         super(configurations);
     }
 
-    private Path   bundleDirectory;
+    private Path bundleDirectory;
     private Path featureDirectory;
 
     protected Path getBundleDirectory() {
@@ -26,20 +26,20 @@ public abstract class TestJars extends BuildRepoTests {
             Path property = getDirectoryToCheck();
             if (property == null) {
                 handleFatalError("Need to set input directory to check against.");
-            }
-            // try aggregate first
-            bundleDirectory = property.resolve("aggregate/plugins");
-            if (!(Files.exists(bundleDirectory) && Files.isDirectory(bundleDirectory))) {
-                // then try more common non-aggregate plugins directory
-                bundleDirectory = property.resolve("plugins");
+            } else {
+                // try aggregate first
+                bundleDirectory = property.resolve("aggregate/plugins");
                 if (!(Files.exists(bundleDirectory) && Files.isDirectory(bundleDirectory))) {
-                    handleFatalError("bundle directory (" + bundleDirectory + ") must be an existing directory.");
+                    // then try more common non-aggregate plugins directory
+                    bundleDirectory = property.resolve("plugins");
+                    if (!(Files.exists(bundleDirectory) && Files.isDirectory(bundleDirectory))) {
+                        handleFatalError("bundle directory (" + bundleDirectory + ") must be an existing directory.");
+                    }
                 }
             }
         }
         return bundleDirectory;
     }
-
 
     protected Path getFeatureDirectory() {
         if (featureDirectory == null) {
@@ -48,14 +48,15 @@ public abstract class TestJars extends BuildRepoTests {
             Path property = getDirectoryToCheck();
             if (property == null) {
                 handleFatalError("Need to set input directory to check against.");
-            }
-            // try aggregate first
-            featureDirectory = property.resolve("aggregate/features");
-            if (!(Files.exists(featureDirectory) && Files.isDirectory(featureDirectory))) {
-                // then try more common non-aggregate plugins directory
-                featureDirectory = property.resolve("features");
+            } else {
+                // try aggregate first
+                featureDirectory = property.resolve("aggregate/features");
                 if (!(Files.exists(featureDirectory) && Files.isDirectory(featureDirectory))) {
-                    handleFatalError("feature directory (" + featureDirectory + ") must be an existing directory.");
+                    // then try more common non-aggregate plugins directory
+                    featureDirectory = property.resolve("features");
+                    if (!(Files.exists(featureDirectory) && Files.isDirectory(featureDirectory))) {
+                        handleFatalError("feature directory (" + featureDirectory + ") must be an existing directory.");
+                    }
                 }
             }
         }
